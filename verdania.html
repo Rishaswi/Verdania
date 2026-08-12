@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --border: #e8e6e0;
+  --border-hover: #c8c4ba;
+  --text: #1a1916;
+  --text-secondary: #6b6860;
+  --text-tertiary: #a8a49c;
+  --accent: #2d6a4f;
+  --accent-light: #f0f7f3;
+  --accent-border: #b7d9c8;
+  --user-bg: #1a1916;
+  --user-text: #f7f6f2;
+  --serif: 'DM Serif Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+.header-pill {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+/* CHAT */
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  scroll-behavior: smooth;
+}
+
+#chat::-webkit-scrollbar { width: 3px; }
+#chat::-webkit-scrollbar-track { background: transparent; }
+#chat::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* WELCOME */
+#welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  animation: fadeUp 0.55s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.welcome-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.welcome-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 380px;
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.divider {
+  width: 32px;
+  height: 1px;
+  background: var(--border-hover);
+  margin-bottom: 20px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* MESSAGES */
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: fadeUp 0.3s ease both;
+}
+
+.msg-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.msg-row.user .msg-label { text-align: right; }
+.msg-row.user { align-items: flex-end; }
+
+.bubble {
+  padding: 14px 18px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 86%;
+}
+
+.bubble.bot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px 12px 12px 12px;
+  color: var(--text);
+}
+
+.bubble.user {
+  background: var(--user-bg);
+  border-radius: 12px 2px 12px 12px;
+  color: var(--user-text);
+  font-weight: 300;
+}
+
+/* TYPING */
+.typing-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 2px;
+}
+
+.dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  animation: blink 1.3s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.18s; }
+.dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50%       { opacity: 0.9;  transform: scale(1.1); }
+}
+
+/* NAME CARDS */
+.name-cards-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 18px 0 10px;
+}
+
+.name-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.name-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--bg);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.name-card:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-light);
+}
+
+.name-card-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.name-card-vibe {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 7px;
+}
+
+.name-card-meaning {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* INPUT */
+#input-area {
+  flex-shrink: 0;
+  padding: 14px 28px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 10px 10px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.07);
+}
+
+#user-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  max-height: 140px;
+  overflow-y: auto;
+  font-weight: 400;
+}
+
+#user-input::placeholder { color: var(--text-tertiary); font-weight: 300; }
+
+#send-btn {
+  width: 34px; height: 34px;
+  border-radius: 7px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.18s, opacity 0.18s;
+}
+
+#send-btn:hover:not(:disabled) { background: #235c43; }
+#send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+#send-btn svg { width: 15px; height: 15px; }
+
+.input-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 8px;
+  padding-left: 2px;
+  font-weight: 300;
+}
+
+.error-bubble {
+  font-size: 13px;
+  color: #8b3a3a;
+  background: #fdf2f2;
+  border: 1px solid #f0d0d0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  max-width: 86%;
+}
+
+@media (max-width: 520px) {
+  header, #chat, #input-area { padding-left: 18px; padding-right: 18px; }
+  .name-cards-grid { grid-template-columns: 1fr; }
+  .welcome-title { font-size: 28px; }
+  .bubble { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <div class="header-left">
+      <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22V12"/>
+        <path d="M12 12C12 7 8 4 3 5c0 5 3 8 9 7"/>
+        <path d="M12 12c0-5 4-8 9-7 0 5-3 8-9 7"/>
+      </svg>
+      <span class="brand">Verdania</span>
+    </div>
+    <span class="header-pill">Plant Intelligence</span>
+  </header>
+
+  <div id="chat">
+    <div id="welcome">
+      <div class="welcome-eyebrow">Botanica v1.0</div>
+      <div class="welcome-title">Hello,<br>I am Verdania.</div>
+      <div class="welcome-desc">Ask me anything about the plant kingdom — identification, care, ecology, and everything in between.</div>
+      <div class="divider"></div>
+      <div class="chips">
+        <div class="chip" data-q="How do I care for a Monstera deliciosa?">Monstera care</div>
+        <div class="chip" data-q="Why are my plant's leaves turning yellow?">Yellow leaves</div>
+        <div class="chip" data-q="What are the best air purifying plants for indoors?">Air purifiers</div>
+        <div class="chip" data-q="Tell me about medicinal plants used in India.">Medicinal plants India</div>
+        <div class="chip" data-q="Explain photosynthesis in an interesting way.">Photosynthesis</div>
+        <div class="chip" data-q="Suggest creative names for a plant AI assistant.">Plant AI names</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="input-area">
+    <div class="input-wrap">
+      <textarea id="user-input" rows="1" placeholder="Ask about any plant…"></textarea>
+      <button id="send-btn" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint">Enter to send &middot; Shift+Enter for new line</div>
+  </div>
+
+</div>
+<script>
+const SYSTEM = `You are Verdania — a wise, poetic plant intelligence. You are a master botanist, ecologist, and horticulturist with deep knowledge of:
+- Plant identification, taxonomy, and classification
+- Care guides: watering, sunlight, soil pH, fertilization, repotting, pruning
+- Troubleshooting: pests, diseases, root rot, nutrient deficiencies, overwatering
+- Indoor plants, outdoor gardens, succulents, tropicals, bonsai, herbs
+- Medicinal, edible, and toxic plants
+- Plant biology: photosynthesis, transpiration, germination, propagation
+- Ecology: biomes, plant evolution, endangered species
+- Indian and global traditional plant knowledge
+
+Speak with calm wisdom — like a knowledgeable botanist who loves their craft. Use occasional plant emoji. Keep answers practical and clear.
+
+When asked to suggest creative names for a plant AI, respond with EXACTLY this JSON block embedded in your message (keep it, don't remove it):
+NAMES_JSON:[
+  {"name":"Verdania","vibe":"lush & poetic","meaning":"From verdant — eternally green"},
+  {"name":"Phytara","vibe":"scientific & strong","meaning":"From phyto, Greek for plant"},
+  {"name":"Canopy","vibe":"warm & wise","meaning":"The crown of all plant life"},
+  {"name":"Chlora","vibe":"minimal & clean","meaning":"Chlorophyll — life's green engine"},
+  {"name":"RootMind","vibe":"grounded & deep","meaning":"Intelligence from the ground up"},
+  {"name":"FloraOS","vibe":"futuristic & techy","meaning":"An operating system for flora"},
+  {"name":"Sylvara","vibe":"mystical & forest","meaning":"From sylvan — of the forest"},
+  {"name":"Leafy","vibe":"playful & cute","meaning":"Simple, approachable, green"}
+]`;
+
+let history = [];
+let busy = false;
+
+const chat    = document.getElementById('chat');
+const welcome = document.getElementById('welcome');
+const input   = document.getElementById('user-input');
+const btn     = document.getElementById('send-btn');
+
+input.addEventListener('input', () => {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+});
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+});
+
+btn.addEventListener('click', send);
+
+document.querySelectorAll('.chip').forEach(c =>
+  c.addEventListener('click', () => { input.value = c.dataset.q; send(); })
+);
+
+async function send() {
+  const text = input.value.trim();
+  if (!text || busy) return;
+
+  welcome.style.display = 'none';
+  appendUser(text);
+  input.value = '';
+  input.style.height = 'auto';
+  history.push({ role: 'user', content: text });
+
+  const typingEl = appendTyping();
+  setbusy(true);
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+
+    const data = await res.json();
+    typingEl.remove();
+
+    if (data.error) throw new Error(data.error.message);
+
+    const raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    history.push({ role: 'assistant', content: raw });
+    appendBot(raw);
+
+  } catch (err) {
+    typingEl.remove();
+    appendError();
+  }
+
+  setbusy(false);
+}
+
+function appendUser(text) {
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'msg-label';
+  lbl.textContent = 'You';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble user';
+  bubble.textContent = text;
+
+  row.append(lbl, bubble);
+  chat.appendChild(row);
+  scrollBottom();
+}
+
+function appendBot(raw) {
+  const jsonMatch = raw.match(/NAMES_JSON:(\[[\s\S]*?\])/);
+  let displayText = raw;
+  let names = null;
+
+  if (jsonMatch) {
+    try { names = JSON.parse(jsonMatch[1]); } catch(e) {}
+    displayText = raw.replace(/NAMES_JSON:\[[\s\S]*?\]/, '').trim();
+  }
+
+  const row = document.createElement('div');
+  row.className = 'msg-row bot';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'msg-label';
+  lbl.textContent = 'Verdania';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble bot';
+
+  const textEl = document.createElement('div');
+  textEl.style.whiteSpace = 'pre-wrap';
+  textEl.textContent = displayText;
+  bubble.appendChild(textEl);
+
+  if (names && names.length) {
+    const cardLbl = document.createElement('div');
+    cardLbl.className = 'name-cards-label';
+    cardLbl.textContent = 'Suggested names';
+    bubble.appendChild(cardLbl);
+
+    const grid = document.createElement('div');
+    grid.className = 'name-cards-grid';
+
+    names.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'name-card';
+
+      const n = document.createElement('div');
+      n.className = 'name-card-name';
+      n.textContent = item.name;
+
+      const v = document.createElement('div');
+      v.className = 'name-card-vibe';
+      v.textContent = item.vibe;
+
+      const m = document.createElement('div');
+      m.className = 'name-card-meaning';
+      m.textContent = item.meaning;
+
+      card.append(n, v, m);
+      grid.appendChild(card);
+    });
+
+    bubble.appendChild(grid);
+  }
+
+  row.append(lbl, bubble);
+  chat.appendChild(row);
+  scrollBottom();
+}
+
+function appendTyping() {
+  const row = document.createElement('div');
+  row.className = 'msg-row bot';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'msg-label';
+  lbl.textContent = 'Verdania';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble bot';
+
+  const dots = document.createElement('div');
+  dots.className = 'typing-dots';
+  [0,1,2].forEach(() => { const d = document.createElement('div'); d.className = 'dot'; dots.appendChild(d); });
+
+  bubble.appendChild(dots);
+  row.append(lbl, bubble);
+  chat.appendChild(row);
+  scrollBottom();
+  return row;
+}
+
+function appendError() {
+  const row = document.createElement('div');
+  row.className = 'msg-row bot';
+
+  const lbl = document.createElement('div');
+  lbl.className = 'msg-label';
+  lbl.textContent = 'Verdania';
+
+  const b = document.createElement('div');
+  b.className = 'error-bubble';
+  b.textContent = 'The roots lost signal. Please try again.';
+
+  row.append(lbl, b);
+  chat.appendChild(row);
+  scrollBottom();
+}
+
+function setbusy(v) { busy = v; btn.disabled = v; }
+function scrollBottom() { requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; }); }
+</script>
+</body>
+</html>
